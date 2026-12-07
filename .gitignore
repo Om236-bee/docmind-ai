@@ -83,4 +83,4 @@ docker-compose.override.yml
 # Misc
 *.pem
 .vercel
-.netlify
+.netlifyunslop/
