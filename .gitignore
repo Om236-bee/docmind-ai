@@ -17,3 +17,27 @@ dist/
 
 # Local data
 chroma_db/
+
+
+# Local Chroma data
+backend/chroma_data/
+
+# Uploaded documents
+backend/uploads/
+
+# Local development skill
+/unslop/
+
+# Local generated configuration artifact
+/backend/CHROMA_PERSIST_DIR=./
+# Local Chroma data
+backend/chroma_data/
+
+# Uploaded documents
+backend/uploads/
+
+# Local development skill
+/unslop/
+
+# Local generated configuration artifact
+/backend/CHROMA_PERSIST_DIR=./
