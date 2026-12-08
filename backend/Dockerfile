@@ -24,6 +24,7 @@ WORKDIR /app
 # Install runtime dependencies
 RUN apt-get update && apt-get install -y --no-install-recommends \
     libpq5 \
+    libmagic1 \
     tesseract-ocr \
     poppler-utils \
     && rm -rf /var/lib/apt/lists/*
