@@ -1,18 +1,21 @@
 
 """Embeddings module using lazy-loaded sentence-transformers."""
-from typing import List, Optional
+
+from typing import List, Optional, TYPE_CHECKING
 
 import numpy as np
-from sentence_transformers import SentenceTransformer
 
 from app.core.config import settings
+
+if TYPE_CHECKING:
+    from sentence_transformers import SentenceTransformer
 
 
 class EmbeddingModel:
     """Singleton wrapper for sentence-transformers model."""
 
     _instance: Optional["EmbeddingModel"] = None
-    _model: Optional[SentenceTransformer] = None
+    _model: Optional["SentenceTransformer"] = None
 
     def __new__(cls):
         if cls._instance is None:
@@ -20,12 +23,13 @@ class EmbeddingModel:
         return cls._instance
 
     def __init__(self):
-        # Do not load the model during initialization.
         pass
 
     def _load_model(self):
-        """Load the model only when it is first needed."""
+        """Import and load the model only when needed."""
         if self._model is None:
+            from sentence_transformers import SentenceTransformer
+
             self._model = SentenceTransformer(
                 settings.EMBEDDING_MODEL,
                 device=settings.EMBEDDING_DEVICE,
@@ -60,10 +64,8 @@ class EmbeddingModel:
 
 
 def get_embedding_model() -> EmbeddingModel:
-    """Get the singleton embedding model instance."""
     return EmbeddingModel()
 
 
 def get_embedder() -> EmbeddingModel:
-    """Backward-compatible alias."""
     return get_embedding_model()
